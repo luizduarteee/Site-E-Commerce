@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chicken Burger - Maria's Burger</title>
+  <link rel="stylesheet" href="chicken.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">😜 <span>Maria's Burger</span></div>
+      <div class="search-container">
+        <input type="text" class="busca" placeholder="Busque aqui os melhores hambúrgueres...">
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="#">Contato</a>
+        <a href="carrinho.html">Carrinho</a>
+        <a href="criarconta.html" class="criarconta">Criar Conta</a>
+        <a href="entrar.html" class="login">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="produto">
+    <img src="imagens/hamburguer.png" alt="Chicken Burger">
+    <h1>Chicken Burger</h1>
+    <p>Peito de frango empanado, maionese temperada e alface fresquinha no pão macio.</p>
+    <h2>R$9,99</h2>
+    <button id="add-carrinho">Adicionar ao Carrinho</button>
+  </main>
+
+  <script>
+    document.getElementById("add-carrinho").addEventListener("click", () => {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      let produto = { nome: "Chicken Burger", preco: 9.99 };
+      carrinho.push(produto);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      window.location.href = "carrinho.html";
+    });
+  </script>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>Yuki Burger</h4>
+        <a href="#">Site Institucional</a>
+        <a href="contato.html">Fale Conosco</a>
+        <a href="#">Conta e Segurança</a>
+        <a href="#">Carreiras</a>
+        <a href="#">Entregadores</a>
+      </div>
+      <div class="footer-column">
+        <h4>Descubra</h4>
+        <a href="#">Cadastre seu Restaurante</a>
+        <a href="#">Maria's Shop</a>
+        <a href="#">Maria's Empresas</a>
+        <a href="#">Blog Maria's Empresas</a>
+      </div>
+      <div class="footer-column">
+        <h4>Social</h4>
+        <div class="social-icons">
+          <a href="#" class="item">...</a>
+          <a href="#" class="item">...</a>
+          <a href="#" class="item">...</a>
+          <a href="#" class="item">...</a>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <div class="footer-bottom">
+      <div class="logo-footer">😜</div>
+      <p>© Copyright 2025 - Maria's Burger - Todos os direitos reservados. CNPJ 82.575.382/0001-46 - Belo Horizonte/MG</p>
+      <div class="links-bottom">
+        <a href="#">Termos e condições de uso</a>
+        <a href="#">Código de conduta</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Dicas de segurança</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
